@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import type { NextRequest } from "next/server"
 import { getToken } from "next-auth/jwt"
+import { isMaintenanceMode, maintenanceResponse } from "@/lib/maintenance"
 
 const BETA_COOKIE = "beta_access"
 const ALLOWED_COOKIE_VALUE = "granted"
@@ -73,6 +74,9 @@ function bypassBuyerBetaGate(pathname: string): boolean {
  * enforce auth/authz, so nothing sensitive is exposed by failing open.
  */
 export async function proxy(request: NextRequest): Promise<NextResponse> {
+  // Maintenance mode comes first and sits outside the fail-open try/catch:
+  // when it is on, nothing else may run (the backend may be switched off).
+  if (isMaintenanceMode()) return maintenanceResponse() as NextResponse
   try {
     return await runProxy(request)
   } catch {
