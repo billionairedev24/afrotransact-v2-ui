@@ -43,6 +43,8 @@ const PAGE = `<!doctype html>
   /* woven brand band: gold / black / green */
   .band { height: 10px; background:
     repeating-linear-gradient(90deg, var(--gold) 0 28px, var(--ink) 28px 36px, var(--green) 36px 64px, var(--ink) 64px 72px); }
+  .band { animation: drift 6s linear infinite; }
+  @keyframes drift { to { background-position-x: 72px; } }
   main { flex: 1; display: grid; place-items: center; padding: 40px 24px; }
   .card { width: 100%; max-width: 34rem; text-align: center; }
   .logo { display: inline-grid; place-items: center; width: 104px; height: 104px; border-radius: 50%;
@@ -56,6 +58,16 @@ const PAGE = `<!doctype html>
   .help a { color: var(--ink); font-weight: 600; text-decoration: none; box-shadow: inset 0 -.35em 0 var(--gold); }
   .help a:hover { box-shadow: inset 0 -1.2em 0 var(--gold); }
   .help a:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  .logo { animation: rise .7s ease-out both, float 4.5s ease-in-out .8s infinite; }
+  .wordmark { animation: rise .7s ease-out .12s both; }
+  h1 { animation: rise .7s ease-out .24s both; }
+  .lede { animation: rise .7s ease-out .36s both; }
+  .help { animation: rise .7s ease-out .48s both; }
+  @media (prefers-reduced-motion: reduce) {
+    .band, .logo, .wordmark, h1, .lede, .help { animation: none; }
+  }
   footer { padding: 18px 24px 26px; text-align: center; font-size: .8rem; color: var(--muted); }
 </style>
 </head>
